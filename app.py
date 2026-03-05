@@ -2,6 +2,8 @@ import pickle
 import streamlit as st
 import requests
 from concurrent.futures import ThreadPoolExecutor
+import gdown
+import os
 
 @st.cache_data
 def fetch_poster(movie_id):
@@ -45,7 +47,16 @@ def recommend(movie):
 
 st.header('Movie Recommender System')
 movies = pickle.load(open('movie_list.pkl','rb'))
-similarity = pickle.load(open('similarity.pkl','rb'))
+
+file_id = "1VgcC9SZGcmt_0dCxqrZSpEbPBJ5cjzwN"
+
+url = f"https://drive.google.com/uc?id={file_id}"
+
+if not os.path.exists("similarity.pkl"):
+    gdown.download(url, "similarity.pkl", quiet=False)
+
+similarity = pickle.load(open("similarity.pkl", "rb"))
+
 
 movie_list = movies['title'].values
 selected_movie = st.selectbox(
